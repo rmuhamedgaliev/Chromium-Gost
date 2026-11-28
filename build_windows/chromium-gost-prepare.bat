@@ -30,7 +30,8 @@ call gclient sync --force --reset --upstream -D --with_branch_heads
 call git am --3way --ignore-space-change < %CHROMIUM_GOST_REPO%\patch\extensions-manifest-v2.patch || goto :finish
 call git am --3way --ignore-space-change < %CHROMIUM_GOST_REPO%\patch\fixes.patch || goto :finish
 call git am --3way --ignore-space-change < %CHROMIUM_GOST_REPO%\patch\gostssl-chromium.patch || goto :finish
-call git am --3way --ignore-space-change < %CHROMIUM_GOST_REPO%\patch\extensions-bundled.patch || goto :finish
+rem Отключено: не встраиваем тихо CryptoPro/Госуслуги/Госплагин.
+rem call git am --3way --ignore-space-change < %CHROMIUM_GOST_REPO%\patch\extensions-bundled.patch || goto :finish
 call git am --3way --ignore-space-change < %CHROMIUM_GOST_REPO%\patch\branding.patch || goto :finish
 call git am --3way --ignore-space-change < %CHROMIUM_GOST_REPO%\patch\services-gate.patch || goto :finish
 call git am --3way --ignore-space-change < %CHROMIUM_GOST_REPO%\patch\widevine.patch || goto :finish
@@ -54,7 +55,8 @@ copy /y %CHROMIUM_GOST_REPO%\extra\product_logo\product_logo_32.xpm chrome\app\t
 copy /y %CHROMIUM_GOST_REPO%\extra\favicon_ntp_16.png chrome\app\theme\default_100_percent\common\favicon_ntp.png
 copy /y %CHROMIUM_GOST_REPO%\extra\favicon_ntp_32.png chrome\app\theme\default_200_percent\common\favicon_ntp.png
 
-xcopy /y /e /i %CHROMIUM_GOST_REPO%\extra\extensions chrome\browser\resources\bundled_extensions\
+rem Не копируем CRX-бандлы расширений в дерево сборки.
+rem xcopy /y /e /i %CHROMIUM_GOST_REPO%\extra\extensions chrome\browser\resources\bundled_extensions\
 xcopy /y /e /i %CHROMIUM_GOST_REPO%\extra\bundled_ca chrome\browser\resources\bundled_ca
 
 copy /y %CHROMIUM_GOST_REPO%\src\gostssl.cpp third_party\boringssl\gostssl.cpp

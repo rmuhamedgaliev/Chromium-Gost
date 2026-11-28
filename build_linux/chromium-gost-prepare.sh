@@ -31,7 +31,8 @@ gclient sync --force --reset --upstream -D --with_branch_heads
 git am --3way --ignore-space-change < $CHROMIUM_GOST_REPO/patch/extensions-manifest-v2.patch || exit
 git am --3way --ignore-space-change < $CHROMIUM_GOST_REPO/patch/fixes.patch || exit
 git am --3way --ignore-space-change < $CHROMIUM_GOST_REPO/patch/gostssl-chromium.patch || exit
-git am --3way --ignore-space-change < $CHROMIUM_GOST_REPO/patch/extensions-bundled.patch || exit
+# Отключено: не встраиваем тихо CryptoPro/Госуслуги/Госплагин.
+# git am --3way --ignore-space-change < $CHROMIUM_GOST_REPO/patch/extensions-bundled.patch || exit
 git am --3way --ignore-space-change < $CHROMIUM_GOST_REPO/patch/branding.patch || exit
 git am --3way --ignore-space-change < $CHROMIUM_GOST_REPO/patch/services-gate.patch || exit
 git am --3way --ignore-space-change < $CHROMIUM_GOST_REPO/patch/widevine.patch || exit
@@ -55,7 +56,8 @@ cp -f $CHROMIUM_GOST_REPO/extra/favicon_ntp_32.png chrome/app/theme/default_200_
 cp -f $CHROMIUM_GOST_REPO/extra/colored_header.svg chrome/browser/resources/new_tab_page/icons/colored_header.svg
 cp -f $CHROMIUM_GOST_REPO/extra/chromium-gost.svg chrome/browser/resources/new_tab_page/icons/google_logo.svg
 
-cp -Rf $CHROMIUM_GOST_REPO/extra/extensions chrome/browser/resources/bundled_extensions
+# Не копируем CRX-бандлы расширений в дерево сборки.
+# cp -Rf $CHROMIUM_GOST_REPO/extra/extensions chrome/browser/resources/bundled_extensions
 cp -Rf $CHROMIUM_GOST_REPO/extra/bundled_ca chrome/browser/resources/bundled_ca
 
 cp -f $CHROMIUM_GOST_REPO/src/gostssl.cpp third_party/boringssl/gostssl.cpp
