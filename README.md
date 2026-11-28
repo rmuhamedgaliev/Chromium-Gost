@@ -56,16 +56,20 @@ export PATH=$PWD/extra/build-shims:$PATH
 
 Для сайтов именно на ГОСТ‑TLS и для входа по ЭЦП нужен CryptoPro CSP 5.0: `msspi` грузит `/opt/cprocsp/lib/amd64/libssp.so`. В AUR есть пакет `cryptopro-csp-k1`, но архив `linux-amd64.tgz` выдаётся только после входа на cryptopro.ru — анонимно его не скачать; нужен и лицензионный ключ (есть trial). Без этого ГОСТ‑сайты не откроются ни в какой сборке.
 
-Запуск в песочнице (без root, через `systemd --user`):
+Запуск в песочнице (без root, через `bwrap`):
 
 ```bash
 chmod +x extra/chromium-gost-sandbox.sh
-CHROMIUM_GOST_BIN=/путь/к/chromium-gost extra/chromium-gost-sandbox.sh https://www.gosuslugi.ru
+extra/chromium-gost-sandbox.sh https://www.gosuslugi.ru
 ```
 
-Скрипт создаёт отдельный профиль в `/run/user/$UID/chromium-gost`, полностью скрывает реальный `/home` (`ProtectHome=tmpfs`), убирает устройства и привилегии. `CRGOST_EGRESS=log` пишет в journal всё, что браузер пытается сделать вне страничного трафика. Если CSP установлен, `/opt/cprocsp` монтируется в песочницу только для чтения.
+Скрипт прячет реальный `/home` за пустым tmpfs, даёт отдельные `/tmp`, `/dev` и PID‑namespace, отдельный профиль в `/tmp/chromium-gost-profile`, оставляя доступными только Wayland и сеть. `CRGOST_EGRESS=log` пишет в stderr всё нестраничное. Внутри bwrap браузер запускается с `--no-sandbox`: вложенный Chromium‑sandbox в user namespace не поднимается, зато изоляцию даёт сам bwrap.
 
-Ограничение: `IPAddressDeny=` в `systemd --user` **не работает** — systemd 262 пишет «unit configures an IP firewall, but not running as root». Поэтому из‑под user‑сервиса сайт всё ещё может опросить `127.0.0.1` и LAN. Для полной изоляции сети поставь `sudo pacman -S firejail` и запускай через `firejail --net --private --private-dev --nosound --no3d ...` (свой netns и loopback). Без root этот последний пункт обойти нельзя.
+Проверено: `extra/chromium-gost-sandbox.sh --headless=new --dump-dom https://www.gosuslugi.ru` возвращает DOM портала.
+
+Ограничение: **сеть не изолируется** — сайт технически может опросить `127.0.0.1` и LAN. Bwrap не умеет фильтровать IP без root. Для полной изоляции сети нужен `sudo pacman -S firejail` и запуск через `firejail --net --private --private-dev --nosound --no3d ...` (свой netns и loopback). Без root этот пункт обойти нельзя.
+
+CSP в эту песочницу не пробросить: `BindReadOnlyPaths=` в `systemd --user` требует `CAP_SYS_ADMIN`, а у bwrap нет доступа к `/opt/cprocsp` при спрятанном `/home`. Для ГОСТ‑TLS/ЭЦП запускай браузер без песочницы. Для обычных Госуслуг CSP не нужен.
 
 # Принцип работы
 
