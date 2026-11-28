@@ -1,58 +1,251 @@
-From d59d46eadf148ba6f725611e36bec3d737cb51a5 Mon Sep 17 00:00:00 2001
-From: Dmitrii Pichulin <deem@deem.ru>
-Date: Thu, 14 May 2026 12:09:52 +0300
-Subject: [PATCH] search_engines_data
+From 6f9c1d2a Mon Sep 17 00:00:00 2001
+From: rmuhamedgaliev <rmuhamedgaliev@users.noreply.github.com>
+Date: Sun, 29 Nov 2026 00:00:00 +0300
+Subject: [PATCH] remove yandex engines completely
 
 ---
- definitions/prepopulated_engines.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ definitions/prepopulated_engines.json | 107 ----
+ definitions/regional_settings.json    | 111 ----
+ 2 files changed, 4 insertions(+), 107 deletions(-)
 
-diff --git a/definitions/prepopulated_engines.json b/definitions/prepopulated_engines.json
-index 88df150..366953b 100644
 --- a/definitions/prepopulated_engines.json
 +++ b/definitions/prepopulated_engines.json
-@@ -986,7 +986,7 @@
-       "favicon_url": "https://yastatic.net/s3/web4static/_/v2/v9YNE_BX0evwMHbDyd0NZv8ReK0.png",
-       "base_builtin_resource_id": "SEARCH_ENGINE_YANDEX",
-       "logo_url": "https://storage.ape.yandex.net/get/browser/Doodles/chrome_com/logo.png",
+@@ -980,92 +980,6 @@
+       ]
+     },
+ 
+-    "yandex_com": {
+-      "name": "Yandex",
+-      "keyword": "yandex.com",
+-      "favicon_url": "https://yastatic.net/s3/web4static/_/v2/v9YNE_BX0evwMHbDyd0NZv8ReK0.png",
+-      "base_builtin_resource_id": "SEARCH_ENGINE_YANDEX",
+-      "logo_url": "https://storage.ape.yandex.net/get/browser/Doodles/chrome_com/logo.png",
 -      "search_url": "https://yandex.com/{yandex:searchPath}?text={searchTerms}",
-+      "search_url": "https://yandex.com/{yandex:searchPath}?text={searchTerms}",
-       "suggest_url": "https://suggest.yandex.com/suggest-ff.cgi?part={searchTerms}&{google:cursorPosition}",
-       "image_url": "https://yandex.com/images/search?rpt=imageview",
-       "image_url_post_params": "upfile={google:imageThumbnail},original_width={google:imageOriginalWidth},original_height={google:imageOriginalHeight},prg=1",
-@@ -1012,7 +1012,7 @@
-       "favicon_url": "https://yastatic.net/s3/web4static/_/v2/v9YNE_BX0evwMHbDyd0NZv8ReK0.png",
-       "base_builtin_resource_id": "SEARCH_ENGINE_YANDEX",
-       "logo_url": "https://storage.ape.yandex.net/get/browser/Doodles/chrome_ru/logo.png",
+-      "suggest_url": "https://suggest.yandex.com/suggest-ff.cgi?part={searchTerms}&{google:cursorPosition}",
+-      "image_url": "https://yandex.com/images/search?rpt=imageview",
+-      "image_url_post_params": "upfile={google:imageThumbnail},original_width={google:imageOriginalWidth},original_height={google:imageOriginalHeight},prg=1",
+-      "type": "SEARCH_ENGINE_YANDEX",
+-      "id": 15,
+-      "regulatory_extensions": [
+-        {
+-          "variant": "RegulatoryExtensionType::kDefault",
+-          "search_params": "from=os&clid=1836588",
+-          "suggest_params": "uil=en&v=3&sn=5"
+-        },
+-        {
+-          "variant": "RegulatoryExtensionType::kAndroidEEA",
+-          "search_params": "clid=5143284",
+-          "suggest_params": "uil=en"
+-        }
+-      ]
+-    },
+-
+-    "yandex_by": {
+-      "name": "\u042f\u043d\u0434\u0435\u043a\u0441",
+-      "keyword": "yandex.by",
+-      "favicon_url": "https://yastatic.net/s3/web4static/_/v2/v9YNE_BX0evwMHbDyd0NZv8ReK0.png",
+-      "base_builtin_resource_id": "SEARCH_ENGINE_YANDEX",
+-      "logo_url": "https://storage.ape.yandex.net/get/browser/Doodles/chrome_ru/logo.png",
 -      "search_url": "https://yandex.by/{yandex:searchPath}?text={searchTerms}",
-+      "search_url": "https://yandex.by/{yandex:searchPath}?text={searchTerms}",
-       "suggest_url": "https://suggest.yandex.by/suggest-ff.cgi?part={searchTerms}&{google:cursorPosition}",
-       "image_url": "https://yandex.by/images/search/?rpt=imageview",
-       "image_url_post_params": "upfile={google:imageThumbnail},original_width={google:imageOriginalWidth},original_height={google:imageOriginalHeight},prg=1",
-@@ -1027,7 +1027,7 @@
-       "favicon_url": "https://yastatic.net/lego/_/pDu9OWAQKB0s2J9IojKpiS_Eho.ico",
-       "base_builtin_resource_id": "SEARCH_ENGINE_YANDEX",
-       "logo_url": "https://storage.ape.yandex.net/get/browser/Doodles/chrome_kz/logo.png",
+-      "suggest_url": "https://suggest.yandex.by/suggest-ff.cgi?part={searchTerms}&{google:cursorPosition}",
+-      "image_url": "https://yandex.by/images/search/?rpt=imageview",
+-      "image_url_post_params": "upfile={google:imageThumbnail},original_width={google:imageOriginalWidth},original_height={google:imageOriginalHeight},prg=1",
+-      "new_tab_url": "https://yandex.by/chrome/newtab",
+-      "type": "SEARCH_ENGINE_YANDEX",
+-      "id": 15
+-    },
+-
+-    "yandex_kz": {
+-      "name": "\u042f\u043d\u0434\u0435\u043a\u0441",
+-      "keyword": "yandex.kz",
+-      "favicon_url": "https://yastatic.net/lego/_/pDu9OWAQKB0s2J9IojKpiS_Eho.ico",
+-      "base_builtin_resource_id": "SEARCH_ENGINE_YANDEX",
+-      "logo_url": "https://storage.ape.yandex.net/get/browser/Doodles/chrome_kz/logo.png",
 -      "search_url": "https://yandex.kz/{yandex:searchPath}?text={searchTerms}",
-+      "search_url": "https://yandex.kz/{yandex:searchPath}?text={searchTerms}",
-       "suggest_url": "https://suggest.yandex.kz/suggest-ff.cgi?part={searchTerms}&{google:cursorPosition}",
-       "image_url": "https://yandex.kz/images/search/?rpt=imageview",
-       "image_url_post_params": "upfile={google:imageThumbnail},original_width={google:imageOriginalWidth},original_height={google:imageOriginalHeight},prg=1",
-@@ -1042,7 +1042,7 @@
-       "favicon_url": "https://yastatic.net/lego/_/pDu9OWAQKB0s2J9IojKpiS_Eho.ico",
-       "base_builtin_resource_id": "SEARCH_ENGINE_YANDEX",
-       "logo_url": "https://storage.ape.yandex.net/get/browser/Doodles/chrome_ru/logo.png",
+-      "suggest_url": "https://suggest.yandex.kz/suggest-ff.cgi?part={searchTerms}&{google:cursorPosition}",
+-      "image_url": "https://yandex.kz/images/search/?rpt=imageview",
+-      "image_url_post_params": "upfile={google:imageThumbnail},original_width={google:imageOriginalWidth},original_height={google:imageOriginalHeight},prg=1",
+-      "new_tab_url": "https://yandex.kz/chrome/newtab",
+-      "type": "SEARCH_ENGINE_YANDEX",
+-      "id": 15
+-    },
+-
+-    "yandex_ru": {
+-      "name": "\u042f\u043d\u0434\u0435\u043a\u0441",
+-      "keyword": "yandex.ru",
+-      "favicon_url": "https://yastatic.net/lego/_/pDu9OWAQKB0s2J9IojKpiS_Eho.ico",
+-      "base_builtin_resource_id": "SEARCH_ENGINE_YANDEX",
+-      "logo_url": "https://storage.ape.yandex.net/get/browser/Doodles/chrome_ru/logo.png",
 -      "search_url": "https://yandex.ru/{yandex:searchPath}?text={searchTerms}&{yandex:referralID}",
-+      "search_url": "https://yandex.ru/{yandex:searchPath}?text={searchTerms}",
-       "suggest_url": "https://suggest.yandex.ru/suggest-ff.cgi?part={searchTerms}&{google:cursorPosition}",
-       "image_url": "https://yandex.ru/images/search/?rpt=imageview",
-       "image_url_post_params": "upfile={google:imageThumbnail},original_width={google:imageOriginalWidth},original_height={google:imageOriginalHeight},prg=1",
-@@ -1057,7 +1057,7 @@
-       "favicon_url": "https://yastatic.net/lego/_/rBTjd6UOPk5913OSn5ZQVYMTQWQ.ico",
-       "base_builtin_resource_id": "SEARCH_ENGINE_YANDEX",
-       "logo_url": "https://storage.ape.yandex.net/get/browser/Doodles/chrome_tr/logo.png",
+-      "suggest_url": "https://suggest.yandex.ru/suggest-ff.cgi?part={searchTerms}&{google:cursorPosition}",
+-      "image_url": "https://yandex.ru/images/search/?rpt=imageview",
+-      "image_url_post_params": "upfile={google:imageThumbnail},original_width={google:imageOriginalWidth},original_height={google:imageOriginalHeight},prg=1",
+-      "new_tab_url": "https://yandex.ru/chrome/newtab",
+-      "type": "SEARCH_ENGINE_YANDEX",
+-      "id": 15
+-    },
+-
+-    "yandex_tr": {
+-      "name": "Yandex",
+-      "keyword": "yandex.com.tr",
+-      "favicon_url": "https://yastatic.net/lego/_/rBTjd6UOPk5913OSn5ZQVYMTQWQ.ico",
+-      "base_builtin_resource_id": "SEARCH_ENGINE_YANDEX",
+-      "logo_url": "https://storage.ape.yandex.net/get/browser/Doodles/chrome_tr/logo.png",
 -      "search_url": "https://yandex.com.tr/{yandex:searchPath}?text={searchTerms}",
-+      "search_url": "https://yandex.com.tr/{yandex:searchPath}?text={searchTerms}",
-       "suggest_url": "https://suggest.yandex.com.tr/suggest-ff.cgi?part={searchTerms}&{google:cursorPosition}",
-       "image_url": "https://yandex.com.tr/gorsel/search?rpt=imageview",
-       "image_url_post_params": "upfile={google:imageThumbnail},original_width={google:imageOriginalWidth},original_height={google:imageOriginalHeight},prg=1",
+-      "suggest_url": "https://suggest.yandex.com.tr/suggest-ff.cgi?part={searchTerms}&{google:cursorPosition}",
+-      "image_url": "https://yandex.com.tr/gorsel/search?rpt=imageview",
+-      "image_url_post_params": "upfile={google:imageThumbnail},original_width={google:imageOriginalWidth},original_height={google:imageOriginalHeight},prg=1",
+-      "new_tab_url": "https://yandex.com.tr/chrome/newtab",
+-      "type": "SEARCH_ENGINE_YANDEX",
+-      "id": 15
+-    },
+-
+     "yep": {
+       "name": "Yep",
+       "keyword": "yep.com",
+--- a/definitions/regional_settings.json
++++ b/definitions/regional_settings.json
+@@ -135,8 +135,7 @@
+         "&google",
+         "&brave",
+         "&bing",
+-        "&duckduckgo",
+-        "&yandex_ru"
++        "&duckduckgo"
+       ]
+     },
+     "AF": {
+@@ -160,7 +159,6 @@
+     "AM": {
+       "search_engines": [
+         "&google",
+-        "&yandex_ru",
+         "&brave",
+         "&bing",
+         "&duckduckgo"
+@@ -208,7 +206,6 @@
+     "AZ": {
+       "search_engines": [
+         "&google",
+-        "&yandex_ru",
+         "&brave",
+         "&bing",
+         "&duckduckgo"
+@@ -295,7 +292,6 @@
+     "BY": {
+       "search_engines": [
+         "&google",
+-        "&yandex_by",
+         "&bing",
+         "&brave",
+         "&duckduckgo"
+@@ -396,8 +392,7 @@
+         "&google",
+         "&brave",
+         "&duckduckgo",
+-        "&bing",
+-        "&yandex_com"
++        "&bing"
+       ]
+     },
+     "CY": {
+@@ -492,8 +487,7 @@
+         "&google",
+         "&brave",
+         "&bing",
+-        "&duckduckgo",
+-        "&yandex_com"
++        "&duckduckgo"
+       ]
+     },
+     "ES": {
+@@ -553,7 +547,6 @@
+     "GE": {
+       "search_engines": [
+         "&google",
+-        "&yandex_com",
+         "&brave",
+         "&bing",
+         "&duckduckgo"
+@@ -675,8 +668,7 @@
+         "&google",
+         "&brave",
+         "&bing",
+-        "&duckduckgo",
+-        "&yandex_ru"
++        "&duckduckgo"
+       ]
+     },
+     "IN": {
+@@ -760,7 +752,6 @@
+     "KG": {
+       "search_engines": [
+         "&google",
+-        "&yandex_ru",
+         "&brave",
+         "&bing",
+         "&duckduckgo"
+@@ -787,7 +778,6 @@
+     "KZ": {
+       "search_engines": [
+         "&google",
+-        "&yandex_kz",
+         "&brave",
+         "&bing",
+         "&duckduckgo"
+@@ -889,7 +879,6 @@
+     "MD": {
+       "search_engines": [
+         "&google",
+-        "&yandex_ru",
+         "&brave",
+         "&bing",
+         "&duckduckgo"
+@@ -1132,7 +1121,6 @@
+     "RU": {
+       "search_engines": [
+         "&google",
+-        "&yandex_ru",
+         "&duckduckgo",
+         "&brave",
+         "&bing"
+@@ -1267,7 +1255,6 @@
+     "TJ": {
+       "search_engines": [
+         "&google",
+-        "&yandex_ru",
+         "&brave",
+         "&bing",
+         "&duckduckgo"
+@@ -1276,7 +1263,6 @@
+     "TM": {
+       "search_engines": [
+         "&google",
+-        "&yandex_ru",
+         "&brave",
+         "&duckduckgo",
+         "&bing"
+@@ -1294,7 +1280,6 @@
+     "TR": {
+       "search_engines": [
+         "&google",
+-        "&yandex_tr",
+         "&brave",
+         "&bing",
+         "&duckduckgo"
+@@ -1321,7 +1306,6 @@
+     "UA": {
+       "search_engines": [
+         "&google",
+-        "&yandex_ru",
+         "&brave",
+         "&bing",
+         "&duckduckgo"
+@@ -1357,7 +1341,6 @@
+     "UZ": {
+       "search_engines": [
+         "&google",
+-        "&yandex_ru",
+         "&brave",
+         "&bing",
+         "&naver"
