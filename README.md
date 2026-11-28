@@ -67,6 +67,8 @@ extra/chromium-gost-sandbox.sh https://www.gosuslugi.ru
 
 Проверено: `extra/chromium-gost-sandbox.sh --headless=new --dump-dom https://www.gosuslugi.ru` возвращает DOM портала.
 
+Для меню KDE в `extra/` есть `chromium-gost.desktop` и `chromium-gost-sandbox.desktop`. Достаточно положить их в `~/.local/share/applications`, а иконку `product_logo_256.png` — в `~/.local/share/icons/hicolor/256x256/apps/chromium-gost.png`, затем выполнить `update-desktop-database ~/.local/share/applications && kbuildsycoca6 --noincremental`. Скрипт песочницы можно положить в `~/.local/bin/chromium-gost-sandbox`, чтобы пункт меню работал через PATH.
+
 Ограничение: **сеть не изолируется** — сайт технически может опросить `127.0.0.1` и LAN. Bwrap не умеет фильтровать IP без root. Для полной изоляции сети нужен `sudo pacman -S firejail` и запуск через `firejail --net --private --private-dev --nosound --no3d ...` (свой netns и loopback). Без root этот пункт обойти нельзя.
 
 CSP в эту песочницу не пробросить: `BindReadOnlyPaths=` в `systemd --user` требует `CAP_SYS_ADMIN`, а у bwrap нет доступа к `/opt/cprocsp` при спрятанном `/home`. Для ГОСТ‑TLS/ЭЦП запускай браузер без песочницы. Для обычных Госуслуг CSP не нужен.

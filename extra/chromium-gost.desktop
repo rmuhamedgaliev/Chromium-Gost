@@ -1,0 +1,12 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Chromium-Gost
+GenericName=Веб-браузер
+Comment=Госуслуги без Яндекс-браузера
+Exec=chromium-gost %u
+Icon=chromium-gost
+Terminal=false
+Categories=Network;WebBrowser;
+MimeType=text/html;text/xml;application/xhtml+xml;x-scheme-handler/http;x-scheme-handler/https;
+StartupNotify=true
