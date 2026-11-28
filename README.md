@@ -40,7 +40,9 @@ chmod +x extra/chromium-gost-sandbox.sh
 CHROMIUM_GOST_BIN=/путь/к/chromium-gost extra/chromium-gost-sandbox.sh https://www.gosuslugi.ru
 ```
 
-Скрипт создаёт отдельный профиль в `/run/user/$UID/chromium-gost`, делает `/home` доступным только для чтения, убирает устройства, запрещает доступ к `127.0.0.1`, `10/8`, `172.16/12`, `192.168/16`, `169.254/16` и IPv6‑локальным сетям. `CRGOST_EGRESS=log` пишет в stderr всё, что браузер пытается сделать вне страничного трафика. Если CSP установлен, `/opt/cprocsp` монтируется в песочницу только для чтения.
+Скрипт создаёт отдельный профиль в `/run/user/$UID/chromium-gost`, полностью скрывает реальный `/home` (`ProtectHome=tmpfs`), убирает устройства и привилегии. `CRGOST_EGRESS=log` пишет в journal всё, что браузер пытается сделать вне страничного трафика. Если CSP установлен, `/opt/cprocsp` монтируется в песочницу только для чтения.
+
+Ограничение: `IPAddressDeny=` в `systemd --user` **не работает** — systemd 262 пишет «unit configures an IP firewall, but not running as root». Поэтому из‑под user‑сервиса сайт всё ещё может опросить `127.0.0.1` и LAN. Для полной изоляции сети поставь `sudo pacman -S firejail` и запускай через `firejail --net --private --private-dev --nosound --no3d ...` (свой netns и loopback). Без root этот последний пункт обойти нельзя.
 
 # Принцип работы
 

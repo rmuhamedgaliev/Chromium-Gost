@@ -12,8 +12,8 @@ FAKE_HOME="$BASE/home"
 mkdir -p "$PROFILE" "$FAKE_HOME"
 
 PROPS=(
-  # Файлы: только отдельный профиль, реальный /home — только для чтения.
-  -p "ProtectHome=read-only"
+  # Файлы: только отдельный профиль, реальный /home полностью скрыт.
+  -p "ProtectHome=tmpfs"
   -p "ProtectSystem=strict"
   -p "PrivateTmp=yes"
   -p "PrivateDevices=yes"
@@ -38,16 +38,9 @@ PROPS=(
   -p "CapabilityBoundingSet="
   -p "AmbientCapabilities="
 
-  # Сеть: интернет да, свой комп и локальная сеть нет.
-  -p "IPAddressAllow=ANY"
-  -p "IPAddressDeny=127.0.0.0/8"
-  -p "IPAddressDeny=::1/128"
-  -p "IPAddressDeny=10.0.0.0/8"
-  -p "IPAddressDeny=172.16.0.0/12"
-  -p "IPAddressDeny=192.168.0.0/16"
-  -p "IPAddressDeny=169.254.0.0/16"
-  -p "IPAddressDeny=fc00::/7"
-  -p "IPAddressDeny=fe80::/10"
+  # IPAddressDeny= работает только в системном менеджере (нужен root).
+  # В user-менеджере systemd 262 он молча игнорируется, поэтому здесь
+  # localhost не блокируется — для этого поставь firejail (см. README).
 )
 
 # ГОСТ TLS через msspi грузит /opt/cprocsp/lib/amd64/libssp.so.
