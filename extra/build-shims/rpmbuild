@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+exec /usr/bin/rpmbuild --define '_dbpath /run/user/1000/chromium-gost-rpmdb' "$@"

@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Минимальная заглушка для кросс-сборки Chromium на Arch/CachyOS,
+# где системного dpkg нет. Нужна только dpkg-shlibdeps.pl.
+case "${1:-}" in
+  --print-architecture) echo amd64 ;;
+  *) echo "dpkg shim: unsupported args: $*" >&2; exit 2 ;;
+esac

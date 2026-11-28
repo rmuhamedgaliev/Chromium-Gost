@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
-# Chromium-Gost в песочнице без root: systemd --user + cgroup-файерволл.
-# Сайт не видит домашний каталог, устройства, localhost и LAN.
+# Chromium-Gost в песочнице без root: systemd --user.
+# Сайт не видит домашний каталог и устройства. Сеть ограничивается только
+# при запуске через firejail (см. README).
 set -euo pipefail
 
-BIN="${CHROMIUM_GOST_BIN:-/opt/chromium-gost/chromium-gost}"
+BIN="${CHROMIUM_GOST_BIN:-$HOME/.local/bin/chromium-gost}"
 UID_NUM="$(id -u)"
 BASE="/run/user/$UID_NUM/chromium-gost"
 PROFILE="$BASE/profile"

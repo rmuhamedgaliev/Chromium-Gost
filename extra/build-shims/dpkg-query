@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Заглушка dpkg-query: при кросс-сборке системных пакетов нет,
+# поэтому поиск владельца файла всегда возвращает пустой результат.
+case "${1:-}" in
+  --search|--s) exit 0 ;;
+  *) echo "dpkg-query shim: unsupported args: $*" >&2; exit 2 ;;
+esac

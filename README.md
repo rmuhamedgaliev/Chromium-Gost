@@ -27,6 +27,29 @@
 
 Простое обновление с upstream невозможно без конфликтов в `patch/branding.patch`, `patch/search_engines_data.patch` и скриптах prepare — изменения нужно переносить вручную.
 
+## Готовая сборка для CachyOS / Arch (x86_64)
+
+Собран `Chromium-Gost 156.0.8078.114`. Артефакт: `chromium-gost-stable-156.0.8078.114-1.x86_64.rpm`,
+SHA256 `4c0e09128de16c6156b91000220980e5e37dc6c26fb9f598bc996a1fb7a0815c`.
+
+Пакет `.deb` не собирается на Arch‑системе без установленных `dpkg-dev`/`devscripts`/`fakeroot`; на CachyOS он не нужен. RPM распаковывается в домашний каталог без root:
+
+```bash
+mkdir -p ~/.local/lib ~/.local/bin /tmp/chromium-gost-rpm
+rpm2cpio chromium-gost-stable-156.0.8078.114-1.x86_64.rpm | (cd /tmp/chromium-gost-rpm && cpio -idm)
+mv /tmp/chromium-gost-rpm/opt/chromium-gost ~/.local/lib/chromium-gost
+ln -s ~/.local/lib/chromium-gost/chromium-gost ~/.local/bin/chromium-gost
+~/.local/bin/chromium-gost https://www.gosuslugi.ru
+```
+
+Проверено headless: `chromium-gost --headless=new --dump-dom https://www.gosuslugi.ru` возвращает DOM портала без TLS‑ошибок. В итоговых `.pak`‑ресурсах строк `yandex` — **0**, записей `Russian Trusted` — **6**.
+
+Для повторной сборки на Arch/CachyOS в `extra/build-shims/` лежат локальные заглушки `dpkg`, `dpkg-query`, `debchange`, `rpm`, `rpmbuild`: они нужны, потому что в системе нет dpkg и системной БД RPM. Добавлять их в PATH следует только на время сборки:
+
+```bash
+export PATH=$PWD/extra/build-shims:$PATH
+```
+
 ## Госуслуги и песочница (CachyOS / Arch)
 
 `gosuslugi.ru` использует обычный TLS 1.3 с сертификатом GlobalSign, поэтому открывается этим браузером **без CryptoPro CSP**. Корневые сертификаты Russian Trusted CA, нужные другим госсайтам, уже вшиты в доверенный стор браузера.
